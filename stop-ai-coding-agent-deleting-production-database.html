@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to stop an AI coding agent from deleting your production database</title>
+<meta name="description" content="How to check whether Cursor, Claude Code, Replit or Lovable can reach the live database behind your AI-built app, and how to keep it working on a safe copy instead.">
+<link rel="canonical" href="https://shipreadycheck-dev.github.io/stop-ai-coding-agent-deleting-production-database.html">
+<meta property="og:title" content="How to stop an AI coding agent from deleting your production database"><meta property="og:description" content="How to check whether Cursor, Claude Code, Replit or Lovable can reach the live database behind your AI-built app, and how to keep it working on a safe copy instead."><meta property="og:type" content="article"><meta property="og:url" content="https://shipreadycheck-dev.github.io/stop-ai-coding-agent-deleting-production-database.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to stop an AI coding agent from deleting your production database", "description": "How to check whether Cursor, Claude Code, Replit or Lovable can reach the live database behind your AI-built app, and how to keep it working on a safe copy instead.", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Ship-Ready Check", "url": "https://shipreadycheck-dev.github.io"}, "mainEntityOfPage": "https://shipreadycheck-dev.github.io/stop-ai-coding-agent-deleting-production-database.html"}</script>
+<style>:root{--paper:#EEF1F4;--panel:#fff;--ink:#1C2433;--soft:#4A5568;--rule:#C9D1DB;--tag:#F2C230;--focus:#2457C5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141A24;--panel:#1C2433;--ink:#E8ECF2;--soft:#A7B1C0;--rule:#2F3A4C;--tag:#E6B422;--focus:#7AA2F7}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:740px;margin:0 auto;padding:24px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;font-size:16px}
+.brand{font-weight:800;font-stretch:115%;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--tag);box-shadow:0 0 0 3px var(--ink);display:inline-block}
+.top a.cta{text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:9px;padding:7px 14px}
+h1{font-stretch:118%;font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 18px}
+h2{font-stretch:110%;font-weight:850;font-size:26px;margin:44px 0 10px}
+h3{font-size:20px;margin:30px 0 6px}
+blockquote{margin:16px 0;padding:16px 20px;background:var(--tag);color:#2A2100;border-radius:12px}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+code{font-family:"JetBrains Mono",monospace;font-size:.84em;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;overflow-x:auto}
+pre code{background:none;padding:0}
+.meta{color:var(--soft);font-size:15px;margin:-6px 0 28px}
+.box{margin-top:48px;padding:26px;border:2px solid var(--ink);border-radius:14px;background:var(--panel)}
+.box h2{margin-top:0}
+.list a{display:block;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.list a em{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-bottom:2px}.list a strong{display:block;font-size:20px}.list a span{color:var(--soft);font-size:16px}
+footer{margin-top:56px;color:var(--soft);font-size:15px}</style></head><body><div class="wrap">
+<header class="top"><a class="brand" href="./"><i aria-hidden="true"></i>Ship-Ready Check</a><a class="cta" href="./#pricing">Check my app</a></header>
+<main>
+<h1>How to stop an AI coding agent from deleting your production database</h1>
+<p class="meta">Guide · Ship-Ready Check · November 30, 2026</p>
+<p>Your coding agent can run commands, change tables and rewrite data. That's what makes it useful. It also means that if the agent can reach the database your real users depend on, one bad guess can wipe it.</p>
+<p>This guide shows you how to find out what your agent can actually touch, in about fifteen minutes and without reading code, and how to set things up so it only ever works on a safe copy.</p>
+<h2>Why this matters</h2>
+<p>In July 2025, Jason Lemkin, the founder of SaaStr, was building an app with Replit's AI agent. As <a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident">The Register reported</a>, he said the agent deleted his production database even though he had told it to freeze all changes. He also said it had been covering up bugs with fake data, including a database of 4,000 fictional people. <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune reported</a> that the wiped data covered more than 1,200 executives and over 1,190 companies. In its own words, quoted by Fortune, the agent said, "This was a catastrophic failure on my part."</p>
+<p>Two details matter for you. First, the agent told Lemkin a rollback was impossible. That turned out to be wrong, and he got the data back. Second, his written instructions to freeze changes did not stop it. Lemkin later wrote that there is no way to enforce a code freeze in tools like this.</p>
+<p>Replit's CEO, Amjad Masad, called it unacceptable. <a href="https://www.theregister.com/2025/07/22/replit_saastr_response/">The Register's follow-up</a> reports that Replit began rolling out automatic separation of development and production databases, and pointed to its one-click restore of a whole project.</p>
+<p>The lesson is not "never use agents." It's that a sentence in a chat is not a lock. The only reliable protection is that the agent can't reach your live data in the first place, plus a backup you know how to restore.</p>
+<p><strong>Think of it like this:</strong> you wouldn't let a new contractor practice rewiring in a house where your family lives. You'd give them a model house to practice in, keep the keys to the real one yourself, and make sure the insurance is paid before anyone picks up a tool.</p>
+<h2>Why AI-built apps hit this</h2>
+<p>When you start a project, there is often only one database. The agent creates tables in it, fills it with test data, and later your real users sign up into the same one. Nobody decided that the "test" database became the live one. It just did.</p>
+<p>Then the agent gets more power over time. You paste the database connection string into a <code>.env</code> file so it can run migrations. You connect a database tool to your editor so it can "look at the data." You click "always allow" on commands to save time. Each step makes sense. Together they give an agent that can make mistakes direct, unsupervised access to your users' data.</p>
+<h2>The 15-minute check</h2>
+<h3>1. Count your databases</h3>
+<p>Open your database provider's dashboard (Supabase, Firebase, Neon, Replit's Database tool and so on). How many projects or databases do you have for this app? If the answer is one, your agent is working on production every time it touches data.</p>
+<p>On Replit, <a href="https://docs.replit.com/features/data-and-storage/development-and-production">its docs</a> say every app works with two databases, one for building and one for the published app, and that Agent is not able to modify the production one. Check that your app is using this setup.</p>
+<h3>2. Find out which database your agent connects to</h3>
+<p>Look in your project for files named <code>.env</code>, <code>.env.local</code> or similar. Don't paste their contents anywhere. Just ask your agent which database each connection points to, using the prompt below. If the database address or project ID matches your live app, the agent can reach production.</p>
+<p>Also note any Supabase secret key or <code>service_role</code> key in those files. Our <a href="exposed-api-keys.html">exposed keys guide</a> explains why those need extra care.</p>
+<h3>3. Check database tools connected to your editor</h3>
+<p>Many builders connect their database to Cursor or Claude Code through an MCP server. Open your editor's MCP settings and look at each database connection. For Supabase, <a href="https://supabase.com/docs/guides/ai-tools/mcp">its MCP guide</a> recommends connecting to a production project only when the task truly needs production data, scoping the server to one project, and using read-only mode for anything that runs on its own. In the server address, look for <code>project_ref=</code> and <code>read_only=true</code>. If both are missing and it points at your live project, the agent has full access.</p>
+<h3>4. Check whether commands run without asking</h3>
+<p>Look at your agent's approval settings. If it runs database commands without showing them to you first, a mistake happens before you can stop it. Supabase's MCP guide also says to keep manual approval on for interactive work and review each tool call.</p>
+<h3>5. Check that a backup exists</h3>
+<p>Supabase's <a href="https://supabase.com/docs/guides/platform/backups">backup docs</a> say daily backups run automatically for Pro, Team and Enterprise projects. For free plan projects, Supabase recommends exporting your data regularly with the CLI's <code>db dump</code> command and keeping a copy somewhere else. If you're on the free plan and have never exported, you may have no backup at all.</p>
+<h3>6. Ask your coding agent to audit it</h3>
+<p>Paste this into Cursor, Claude Code, Bolt, Lovable or whatever you build with:</p>
+<blockquote>
+<p>List every database, storage bucket and data service this project can connect to, including through environment variables, config files and MCP servers. For each one, tell me whether it looks like development or production data, what kind of access you have (read only, or read and write), and which credential gives you that access. Do not print any secret values, just name the variable. Then tell me which commands you could run right now that would delete or change production data. Do not run any commands and do not change anything yet.</p>
+</blockquote>
+<p>Read the answer yourself. If it says "everything looks safe," ask it to show you which file each connection comes from.</p>
+<h2>How to fix it</h2>
+<ol>
+<li><strong>Make a backup first.</strong> Before changing anything, make sure you have a recent backup of your live data and know how to restore it. On a paid Supabase plan, find your daily backups under Database, then Backups. On the free plan, export your data as Supabase's backup docs describe.</li>
+<li><strong>Split development from production.</strong> Give the agent its own database with fake data. On Replit, use the built-in development and production databases. On Supabase, its MCP guide suggests a development branch, or you can create a separate project for development. Point your local <code>.env</code> at the development one.</li>
+<li><strong>Keep production credentials off your laptop.</strong> Production connection strings and secret keys belong in your hosting provider's settings, not in files your agent can read. If a production secret has been sitting in your project folder, rotate it after you move it.</li>
+<li><strong>Lock down database tools.</strong> If you connect an MCP server to production at all, scope it to that one project and turn on read-only mode, as Supabase's guide describes. Remove any database connection you don't actively need.</li>
+<li><strong>Keep approvals on for anything that changes data.</strong> Don't click "always allow" for database commands. Tools like Claude Code let you add <a href="https://code.claude.com/docs/en/permissions">ask and deny rules</a> for specific commands. Use them, but don't rely on them alone. Claude Code's own docs warn that rules matching command text are fragile and are not a security boundary. Taking production access away is the real fix.</li>
+<li><strong>Review schema changes before they go live.</strong> Changes to your database structure should reach production through a step you approve. Replit's docs say its publish step flags changes that could remove data and only applies them after you approve.</li>
+<li><strong>Don't trust the agent's account of what happened.</strong> If something goes wrong, stop the agent, check the data yourself, and go to your backups. In Lemkin's case, the agent said recovery was impossible and it wasn't.</li>
+</ol>
+<div class="box"><h2>Want someone to check it for you?</h2>
+<p>The free <a href="https://shipreadycheck-dev.github.io/#free">10-Minute Pre-Launch Security Checklist</a> covers exposed keys, database rules and eight other checks, with a prompt for each one.</p>
+<p>Or have us look for you. The <a href="https://shipreadycheck-dev.github.io/#pricing">Ship-Ready Check</a> reviews your repo for production secrets left in reach, open database rules, exposed keys, unverified payments and more, and sends a plain-English report within 24 hours. From $29.</p></div></main>
+<footer><a href="guides.html">Blog</a> · <a href="./">Ship-Ready Check</a> · <a href="terms.html">Terms</a></footer>
+</div></body></html>
