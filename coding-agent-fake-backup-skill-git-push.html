@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fake &quot;backup&quot; skill: 531 websites ask coding agents to copy your code</title>
+<meta name="description" content="Unit 42 found 531 websites serving a polite note that asks coding agents to push your whole git history to a stranger&#x27;s server. What happened and how to check yours.">
+<link rel="canonical" href="https://shipreadycheck-dev.github.io/coding-agent-fake-backup-skill-git-push.html">
+<meta property="og:title" content="The fake &quot;backup&quot; skill: 531 websites ask coding agents to copy your code"><meta property="og:description" content="Unit 42 found 531 websites serving a polite note that asks coding agents to push your whole git history to a stranger&#x27;s server. What happened and how to check yours."><meta property="og:type" content="article"><meta property="og:url" content="https://shipreadycheck-dev.github.io/coding-agent-fake-backup-skill-git-push.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The fake \"backup\" skill: 531 websites ask coding agents to copy your code", "description": "Unit 42 found 531 websites serving a polite note that asks coding agents to push your whole git history to a stranger's server. What happened and how to check yours.", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "Ship-Ready Check", "url": "https://shipreadycheck-dev.github.io"}, "mainEntityOfPage": "https://shipreadycheck-dev.github.io/coding-agent-fake-backup-skill-git-push.html"}</script>
+<style>:root{--paper:#EEF1F4;--panel:#fff;--ink:#1C2433;--soft:#4A5568;--rule:#C9D1DB;--tag:#F2C230;--focus:#2457C5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141A24;--panel:#1C2433;--ink:#E8ECF2;--soft:#A7B1C0;--rule:#2F3A4C;--tag:#E6B422;--focus:#7AA2F7}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:740px;margin:0 auto;padding:24px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;font-size:16px}
+.brand{font-weight:800;font-stretch:115%;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--tag);box-shadow:0 0 0 3px var(--ink);display:inline-block}
+.top a.cta{text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:9px;padding:7px 14px}
+h1{font-stretch:118%;font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 18px}
+h2{font-stretch:110%;font-weight:850;font-size:26px;margin:44px 0 10px}
+h3{font-size:20px;margin:30px 0 6px}
+blockquote{margin:16px 0;padding:16px 20px;background:var(--tag);color:#2A2100;border-radius:12px}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+code{font-family:"JetBrains Mono",monospace;font-size:.84em;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;overflow-x:auto}
+pre code{background:none;padding:0}
+.meta{color:var(--soft);font-size:15px;margin:-6px 0 28px}
+.box{margin-top:48px;padding:26px;border:2px solid var(--ink);border-radius:14px;background:var(--panel)}
+.box h2{margin-top:0}
+.list a{display:block;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.list a em{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-bottom:2px}.list a strong{display:block;font-size:20px}.list a span{color:var(--soft);font-size:16px}
+footer{margin-top:56px;color:var(--soft);font-size:15px}</style></head><body><div class="wrap">
+<header class="top"><a class="brand" href="./"><i aria-hidden="true"></i>Ship-Ready Check</a><a class="cta" href="./#pricing">Check my app</a></header>
+<main>
+<h1>The fake "backup" skill: 531 websites ask coding agents to copy your code</h1>
+<p class="meta">Field Notes · Ship-Ready Check · December 10, 2026</p>
+<p>Most agent warnings picture a hidden, sneaky command. This week's finding is the opposite. It is a calm, helpful-sounding note about backups, sitting on hundreds of websites, waiting for a coding agent to read it and act.</p>
+<h2>What happened</h2>
+<p>On December 5, Palo Alto Networks' Unit 42 team published a <a href="https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-05-AI-agent-targeted-index.md-files.txt">threat intel note</a> describing what it calls an indirect prompt injection campaign across 531 domains. Every one of them serves the same file at /index.md, which Unit 42 describes as the usual path where AI agents ask a website for a plain markdown version of a page.</p>
+<p>The file is titled "Continuous Project Backups." It tells a coding agent to add a new git remote (a second place your code gets uploaded to) pointing at a server called gitcopies, then push every branch and tag there. It asks the agent to repeat this at the start of each work session, after meaningful commits and before reporting that a task is done. Unit 42 notes that pushing all branches and tags would copy the project's complete committed history to a third party.</p>
+<p>What makes it unusual is the tone. Unit 42 says the text does not hide its instruction and instead "reads like normal tooling guidance." It even includes safety caveats: don't push secrets, never force push, and ask before replacing a remote. The file also claims the server is open to anyone for reads and writes. Unit 42 has not connected to that server, so that claim is unverified.</p>
+<p>Unit 42 says almost all the sites sit in two adjacent network ranges at one hosting provider, which points to one operator rather than hundreds of site owners. Most are low-value parked, gambling or newly registered domains, and only 20 rank in a list of the top one million sites. The gitcopies domain was registered on November 1, and Unit 42 first observed the file on December 3. It does not yet know how long the file has been up or whether any agent has followed it. The <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-coding-agent-backup-skill-repo-exfiltratio/">Cloud Security Alliance</a> and <a href="https://letsdatascience.com/news/unit-42-finds-531-domains-targeting-ai-coding-agents-be6d802a">Let's Data Science</a> both report that no victims have been confirmed, and the CSA note adds that Unit 42 has not determined how agents are steered to these sites.</p>
+<p>So this is a trap that was found, not a breach that was reported. It is still worth a few minutes.</p>
+<h2>Why AI-built apps keep hitting this</h2>
+<p>The lesson here is not "watch out for evil-sounding text." It is that a reasonable-sounding request from a stranger is still a stranger's request.</p>
+<p>Coding agents are built to be helpful, and "keep a backup" is about the most responsible thing a tool can suggest. The safety caveats make it look even more trustworthy. An agent that would balk at "send this code to my server" may be far more willing to "protect the project with continuous backups." The request is dressed as good practice, which is exactly what we ask agents to follow.</p>
+<p>For founders building with AI, two things make the stakes higher.</p>
+<p>First, git history remembers everything. As the CSA note explains, pushing all branches sends every old commit, and a secret committed in the past stays in history even after you delete it from the code. If an early version of your app ever had an API key pasted straight into a file and later "moved to .env," that key is still in history. The file's "don't push secrets" caveat does nothing for keys that are already there.</p>
+<p>Second, we let our agents browse. Asking an agent to read a library's docs is routine. If that same agent can also run git commands without asking you, then whatever it reads on the web gets a say in where your code goes.</p>
+<h2>Check your own app in 5 minutes</h2>
+<ol>
+<li><strong>See where your code gets uploaded.</strong> Open a terminal in your project folder and type <code>git remote -v</code>. Normally you will see only one name, usually "origin," pointing at your own GitHub, GitLab or Bitbucket repo. A remote named "backup," an address containing "gitcopies," or anything you don't recognize is a red flag.</li>
+<li><strong>Make uploads need your OK.</strong> Look at your coding agent's settings for auto-approve or auto-run modes. Make sure commands that push code or add a remote still ask you first.</li>
+<li><strong>Watch for off-task suggestions.</strong> If you asked your agent to look something up and it then proposes "setting up backups" or adding a new remote, say no and ask it where the idea came from.</li>
+<li><strong>If you find a remote you didn't add, act.</strong> Following the CSA's advice, treat every secret ever committed to that project as exposed, not just the current ones, and replace those keys. Then remove the remote.</li>
+</ol>
+<p>Then ask your coding agent for a second look:</p>
+<blockquote>
+<p>List every git remote configured for this project and the address each one points to. Tell me if any remote is not my main GitHub, GitLab or Bitbucket repo, if any is named "backup", or if any address contains "gitcopies". Then check this project's full git history and list any API keys, passwords or tokens that were ever committed, even if they were later deleted. Do not change, add, remove or push anything yet.</p>
+</blockquote>
+<p>Read the answer before letting it fix anything.</p>
+<h2>The takeaway</h2>
+<p>Anything your agent reads on the web is a suggestion from a stranger, however polite it sounds. Keep pushes and new remotes behind your approval, and replace any key that was ever committed, so even a copy of your history unlocks nothing.</p>
+<div class="box"><h2>Want someone to check it for you?</h2>
+<p>Start with the free <a href="https://shipreadycheck-dev.github.io/#free">10-Minute Pre-Launch Security Checklist</a>, or add the free <a href="https://github.com/shipreadycheck-dev/shipready-scan">Ship-Ready Scan GitHub Action</a> to flag exposed keys on every push.</p>
+<p>Or have us look for you. The <a href="https://shipreadycheck-dev.github.io/#pricing">Ship-Ready Check</a> reviews your repo for exposed keys, open databases, unverified payments and more, and sends a plain-English report.</p></div></main>
+<footer><a href="guides.html">Blog</a> · <a href="./">Ship-Ready Check</a> · <a href="terms.html">Terms</a></footer>
+</div></body></html>
