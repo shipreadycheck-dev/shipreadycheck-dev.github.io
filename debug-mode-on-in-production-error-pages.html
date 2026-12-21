@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is debug mode still on in your live app? How to check what your error pages leak</title>
+<meta name="description" content="How to check whether debug mode or detailed error pages are switched on in the live version of your AI-built app, what they can expose, and how to turn them off safely.">
+<link rel="canonical" href="https://shipreadycheck-dev.github.io/debug-mode-on-in-production-error-pages.html">
+<meta property="og:title" content="Is debug mode still on in your live app? How to check what your error pages leak"><meta property="og:description" content="How to check whether debug mode or detailed error pages are switched on in the live version of your AI-built app, what they can expose, and how to turn them off safely."><meta property="og:type" content="article"><meta property="og:url" content="https://shipreadycheck-dev.github.io/debug-mode-on-in-production-error-pages.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is debug mode still on in your live app? How to check what your error pages leak", "description": "How to check whether debug mode or detailed error pages are switched on in the live version of your AI-built app, what they can expose, and how to turn them off safely.", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Ship-Ready Check", "url": "https://shipreadycheck-dev.github.io"}, "mainEntityOfPage": "https://shipreadycheck-dev.github.io/debug-mode-on-in-production-error-pages.html"}</script>
+<style>:root{--paper:#EEF1F4;--panel:#fff;--ink:#1C2433;--soft:#4A5568;--rule:#C9D1DB;--tag:#F2C230;--focus:#2457C5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141A24;--panel:#1C2433;--ink:#E8ECF2;--soft:#A7B1C0;--rule:#2F3A4C;--tag:#E6B422;--focus:#7AA2F7}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:740px;margin:0 auto;padding:24px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;font-size:16px}
+.brand{font-weight:800;font-stretch:115%;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--tag);box-shadow:0 0 0 3px var(--ink);display:inline-block}
+.top a.cta{text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:9px;padding:7px 14px}
+h1{font-stretch:118%;font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 18px}
+h2{font-stretch:110%;font-weight:850;font-size:26px;margin:44px 0 10px}
+h3{font-size:20px;margin:30px 0 6px}
+blockquote{margin:16px 0;padding:16px 20px;background:var(--tag);color:#2A2100;border-radius:12px}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+code{font-family:"JetBrains Mono",monospace;font-size:.84em;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;overflow-x:auto}
+pre code{background:none;padding:0}
+.meta{color:var(--soft);font-size:15px;margin:-6px 0 28px}
+.box{margin-top:48px;padding:26px;border:2px solid var(--ink);border-radius:14px;background:var(--panel)}
+.box h2{margin-top:0}
+.list a{display:block;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.list a em{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-bottom:2px}.list a strong{display:block;font-size:20px}.list a span{color:var(--soft);font-size:16px}
+footer{margin-top:56px;color:var(--soft);font-size:15px}</style></head><body><div class="wrap">
+<header class="top"><a class="brand" href="./"><i aria-hidden="true"></i>Ship-Ready Check</a><a class="cta" href="./#pricing">Check my app</a></header>
+<main>
+<h1>Is debug mode still on in your live app? How to check what your error pages leak</h1>
+<p class="meta">Guide · Ship-Ready Check · December 21, 2026</p>
+<p>When something breaks while you build, your coding agent may switch on <strong>debug mode</strong>. That gives you big, detailed error pages full of code, file paths and settings. They are great for fixing bugs on your own computer. They are a gift to strangers when they show up on your live site.</p>
+<p>Here's how to check your live app in about ten minutes, and how to turn debug mode off safely.</p>
+<h2>Does this apply to you?</h2>
+<p>This matters most if your app has its <strong>own server code</strong>. That is common when you build with Cursor, Claude Code or Replit, using frameworks like Flask, Django, Express or Laravel. If your app is only a frontend on Lovable or Bolt that talks straight to Supabase or Firebase, there may be no server of yours to put in debug mode. The check below is still quick, so it is worth running anyway.</p>
+<h2>Why this matters</h2>
+<p>The official docs are blunt about this:</p>
+<ul>
+<li><strong>Flask:</strong> its <a href="https://flask.palletsprojects.com/debugging/">debugging docs</a> say the built-in debugger "allows executing arbitrary Python code from the browser." In other words, anyone who reaches it may be able to run their own code on your server. It has a PIN, but Flask says that should not be relied on for security.</li>
+<li><strong>Django:</strong> its <a href="https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/">deployment checklist</a> says "You must never enable debug in production." It explains that debug pages leak excerpts of your source code, local variables, settings and the libraries you use.</li>
+<li><strong>Laravel:</strong> its <a href="https://laravel.com/docs/13.x/configuration">configuration docs</a> say <code>APP_DEBUG</code> should always be <code>false</code> in production. If it is <code>true</code>, you risk showing sensitive configuration values to your users.</li>
+<li><strong>Express:</strong> its <a href="https://expressjs.com/en/guide/error-handling/">error handling guide</a> says that when its built-in error handler deals with an error, it sends the full stack trace to the visitor unless the app runs in production mode.</li>
+</ul>
+<p>This has caused real damage. In 2015, Patreon was breached. As <a href="https://news.sophos.com/en-us/2015/10/02/patreon-hacked-all-it-takes-is-one-mistake/">Sophos reported</a>, the cause was a debug version of the website that was reachable by the public. Names, email addresses, posts and some shipping addresses were accessed, and reports put the stolen data at close to 15 GB. Patreon then shut down that server and moved all its non-production servers behind a firewall.</p>
+<p>Even when debug mode can't run code, detailed errors help attackers plan. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html">OWASP's error handling guide</a> explains that error details reveal which software and versions you run, and where to aim next. Its advice is simple: log the details on your server and show visitors a generic message.</p>
+<p><strong>Think of it like this:</strong> debug mode is a shop that, whenever the till jams, hands the customer the back-office binder so they can help. That's handy when the only customer is you. On opening day, every stranger who jams the till gets a look at the binder.</p>
+<h2>Why AI-built apps hit this</h2>
+<p>When you tell your agent "it's broken, fix it," one quick way for it to see what went wrong is to turn on debug mode. Lines like <code>app.run(debug=True)</code>, <code>DEBUG = True</code> or <code>APP_DEBUG=true</code> get added and then forgotten. The app works the same either way, so nothing on screen reminds you to switch it back before launch.</p>
+<p>The same setting can also hide in your hosting dashboard, as an environment variable you copied over while getting the deploy to work.</p>
+<h2>The 10-minute check</h2>
+<p>Only test your own app.</p>
+<h3>1. Visit a page that doesn't exist</h3>
+<p>Open your live site and add some nonsense to the address, like <code>/this-page-does-not-exist-12345</code>. A healthy app shows a short "not found" page. Warning signs are a long technical page with lines of code, file paths on a server, settings, or the word "Traceback."</p>
+<h3>2. Watch for errors behind the scenes</h3>
+<p>In Chrome, right-click your page, choose <strong>Inspect</strong>, and open the <strong>Network</strong> tab. Click around your app, including a form submitted with a required field left empty. Click any request with a status of 500 and open its <strong>Response</strong> tab. You want a short message like "Something went wrong." You don't want stack traces, file paths, database errors or setting names.</p>
+<h3>3. Look at your hosting settings</h3>
+<p>Open the environment variables page for your live app on your host. Look for names like <code>DEBUG</code>, <code>FLASK_DEBUG</code>, <code>APP_DEBUG</code> or <code>NODE_ENV</code>. Debug values should be off or absent in production. If your app uses Express, <code>NODE_ENV</code> should be <code>production</code>. Don't copy any of these values into a chat or a support ticket.</p>
+<h3>4. Ask your coding agent to audit it</h3>
+<p>Paste this into Cursor, Claude Code, Replit or whatever you build with:</p>
+<blockquote>
+<p>Find every place this app turns on debug mode, detailed error pages or stack traces. Include code like debug=True, DEBUG = True or APP_DEBUG, environment files, start commands and deploy config. For each one, tell me whether it can be active in production and what decides that. Also show me what a visitor sees when an unexpected server error happens in production. Do not change anything yet.</p>
+</blockquote>
+<p>Read the answer yourself. If it says "debug is off in production," ask it to show you the exact line or setting that proves it.</p>
+<h2>How to fix it</h2>
+<ol>
+<li>
+<p><strong>Flask:</strong> remove <code>debug=True</code> from <code>app.run()</code> in any code that runs in production. Make sure <code>FLASK_DEBUG</code> is not set on your host. Flask's <a href="https://flask.palletsprojects.com/config/">configuration docs</a> say debug mode is controlled by <code>FLASK_DEBUG</code> and that you should not enable it when deploying in production. Flask's docs also say not to run its development server in production, so ask your agent to start the live app with a production server your host supports.</p>
+</li>
+<li>
+<p><strong>Django:</strong> set <code>DEBUG = False</code> for production. A common pattern is to keep it off unless an environment variable you set only on your own computer turns it on. Django's checklist notes that with <code>DEBUG = False</code>, Django won't work at all without a suitable <code>ALLOWED_HOSTS</code> value, so set that to your real domain too. Then have your agent run <code>python manage.py check --deploy</code> against your production settings.</p>
+</li>
+<li>
+<p><strong>Laravel:</strong> set <code>APP_DEBUG=false</code> in your production environment.</p>
+</li>
+<li>
+<p><strong>Express or other Node servers:</strong> set <code>NODE_ENV</code> to <code>production</code> on your host. Then add your own error handler as the last middleware, so visitors get a generic message and the details go to your logs:</p>
+</li>
+</ol>
+<pre><code class="language-js">// Add after all other app.use() and route calls
+app.use((err, req, res, next) =&gt; {
+  if (res.headersSent) return next(err);
+  console.error(err); // details stay in your server logs
+  res.status(500).json({ error: &quot;Something went wrong&quot; });
+});
+</code></pre>
+<ol>
+<li>
+<p><strong>Remove debug-only routes.</strong> Delete test pages, "dump settings" endpoints and admin shortcuts your agent added while debugging, or put them behind a real login check.</p>
+</li>
+<li>
+<p><strong>Keep the details for yourself.</strong> Log errors on the server, or use an error tracking tool, as Flask's docs suggest.</p>
+</li>
+<li>
+<p><strong>Retest.</strong> Repeat the 10-minute check on the live site after you deploy.</p>
+</li>
+</ol>
+<p><strong>If debug mode was on in production with real users,</strong> treat any key or password that appeared in an error page or settings dump as exposed. Rotate it with the provider, and update it on your host. If a Flask or Werkzeug debugger was publicly reachable, assume someone could have run code on that server, and get help checking it before you carry on.</p>
+<div class="box"><h2>Want someone to check it for you?</h2>
+<p>The free <a href="https://shipreadycheck-dev.github.io/#free">10-Minute Pre-Launch Security Checklist</a> walks through ten quick checks like this one, with a prompt for each.</p>
+<p>Or have us look for you. The <a href="https://shipreadycheck-dev.github.io/#pricing">Ship-Ready Check</a> reviews your repo for debug settings left on, exposed keys, open database rules, unverified payments and more, and sends a plain-English report within 24 hours. From $29.</p></div></main>
+<footer><a href="guides.html">Blog</a> · <a href="./">Ship-Ready Check</a> · <a href="terms.html">Terms</a></footer>
+</div></body></html>
