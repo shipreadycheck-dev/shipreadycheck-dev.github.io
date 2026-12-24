@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your AI code editor is a copy of VS Code. Is it six weeks behind on security fixes?</title>
+<meta name="description" content="VS Code fixed a bug that let a folder run code when opened. Six weeks later, researchers found AI editors built on it still exposed. What happened and how to check yours.">
+<link rel="canonical" href="https://shipreadycheck-dev.github.io/ai-code-editors-behind-vs-code-security-fix.html">
+<meta property="og:title" content="Your AI code editor is a copy of VS Code. Is it six weeks behind on security fixes?"><meta property="og:description" content="VS Code fixed a bug that let a folder run code when opened. Six weeks later, researchers found AI editors built on it still exposed. What happened and how to check yours."><meta property="og:type" content="article"><meta property="og:url" content="https://shipreadycheck-dev.github.io/ai-code-editors-behind-vs-code-security-fix.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your AI code editor is a copy of VS Code. Is it six weeks behind on security fixes?", "description": "VS Code fixed a bug that let a folder run code when opened. Six weeks later, researchers found AI editors built on it still exposed. What happened and how to check yours.", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Ship-Ready Check", "url": "https://shipreadycheck-dev.github.io"}, "mainEntityOfPage": "https://shipreadycheck-dev.github.io/ai-code-editors-behind-vs-code-security-fix.html"}</script>
+<style>:root{--paper:#EEF1F4;--panel:#fff;--ink:#1C2433;--soft:#4A5568;--rule:#C9D1DB;--tag:#F2C230;--focus:#2457C5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141A24;--panel:#1C2433;--ink:#E8ECF2;--soft:#A7B1C0;--rule:#2F3A4C;--tag:#E6B422;--focus:#7AA2F7}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:740px;margin:0 auto;padding:24px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;font-size:16px}
+.brand{font-weight:800;font-stretch:115%;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--tag);box-shadow:0 0 0 3px var(--ink);display:inline-block}
+.top a.cta{text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:9px;padding:7px 14px}
+h1{font-stretch:118%;font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 18px}
+h2{font-stretch:110%;font-weight:850;font-size:26px;margin:44px 0 10px}
+h3{font-size:20px;margin:30px 0 6px}
+blockquote{margin:16px 0;padding:16px 20px;background:var(--tag);color:#2A2100;border-radius:12px}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+code{font-family:"JetBrains Mono",monospace;font-size:.84em;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;overflow-x:auto}
+pre code{background:none;padding:0}
+.meta{color:var(--soft);font-size:15px;margin:-6px 0 28px}
+.box{margin-top:48px;padding:26px;border:2px solid var(--ink);border-radius:14px;background:var(--panel)}
+.box h2{margin-top:0}
+.list a{display:block;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.list a em{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-bottom:2px}.list a strong{display:block;font-size:20px}.list a span{color:var(--soft);font-size:16px}
+footer{margin-top:56px;color:var(--soft);font-size:15px}</style></head><body><div class="wrap">
+<header class="top"><a class="brand" href="./"><i aria-hidden="true"></i>Ship-Ready Check</a><a class="cta" href="./#pricing">Check my app</a></header>
+<main>
+<h1>Your AI code editor is a copy of VS Code. Is it six weeks behind on security fixes?</h1>
+<p class="meta">Field Notes · Ship-Ready Check · December 24, 2026</p>
+<p>Most AI code editors are built on top of Microsoft's VS Code. That gives them a lot for free. This week's story is about the part that doesn't come for free: security fixes.</p>
+<h2>What happened</h2>
+<p>On November 10, Microsoft fixed a bug in VS Code tracked as CVE-2026-70094, rated 8.8 out of 10 ("high"). The <a href="https://mallory.ai/vulnerabilities/CVE-2026-70094">vulnerability record</a> describes it in plain terms: a project folder could include settings that made the editor start a program of the folder's choosing. That happened before you had told the editor whether you trust the folder. Simply opening a booby-trapped project could run someone else's code on your computer. VS Code 1.145.3 closed the gap.</p>
+<p>On December 21, Pluto Security <a href="https://pluto.security/blog/ai-ides-zero-click-rce/">published research</a> showing that several AI editors built on VS Code had not picked up that fix. In Pluto's tests, these builds were still exposed, with vendor status as of December 21:</p>
+<ul>
+<li>Google's Antigravity IDE 2.8.0 (tested November 30). Google told Pluto a fix was in progress.</li>
+<li>Positron 2026.11.1-4 (tested November 30). Posit has since <a href="https://magica.com/news/pluto-ai-coding-editors-rce-patch-gap">listed a fix</a> in its release notes.</li>
+<li>Grok Build 3.34.14 (tested December 13). This is the editor most people still call Cursor. It <a href="https://testingcatalog.com/cursor-becomes-grok-build-with-a-rewritten-agents-window">took the Grok Build name</a> on November 30. Pluto says it reported the issue and was still waiting for a reply.</li>
+</ul>
+<p>Pluto says Devin Desktop shipped a fix on December 8, and that Amazon's Kiro 1.7.25 reportedly includes the fixed part, which Pluto had not confirmed by testing.</p>
+<p>Two limits are worth knowing. First, the attack still needs you to open a folder the attacker controls, such as a cloned repo or a downloaded starter kit. Second, the vulnerability record says there is no known exploitation in the wild, and Microsoft reported none when it published the fix. Pluto says it found a working proof of concept, which it argues makes real attacks more likely.</p>
+<h2>Why AI-built apps keep hitting this</h2>
+<p>The bug isn't the interesting part. The delay is.</p>
+<p>When you pick an AI editor, you are also picking a copy of VS Code, frozen at whatever version that company last merged in. Microsoft can fix a problem on day one, and your editor might not carry that fix for weeks. Your editor's own version number won't tell you. Neither will its update button, if the fix hasn't been merged yet.</p>
+<p>Founders building with AI tools have one more reason to care. We clone things constantly: templates, boilerplates, a freelancer's repo, a project an agent found on GitHub. Each of those is a folder someone else wrote, opened in an editor that may be weeks behind.</p>
+<p>There is a second layer for Cursor users. VS Code's safety net here is Workspace Trust, which opens unfamiliar folders in a locked-down "Restricted Mode." The fix only blocks the risky setting in folders you haven't trusted. But Cursor's own documentation has said Workspace Trust is "disabled by default," something <a href="https://thehackernews.com/2025/09/cursor-ai-code-editor-flaw-enables.html">researchers flagged back in 2025</a>. In our view, that means the protection this fix relies on may not be switched on at all, so turning it on matters as much as updating.</p>
+<p>Our rule: treat opening an unfamiliar folder like running it.</p>
+<h2>Check your own app in 5 minutes</h2>
+<p>You only need to do this if you use a desktop AI editor (Cursor or Grok Build, Antigravity, Devin Desktop, Kiro, Positron, or VS Code itself). Browser-based builders like Lovable and Bolt aren't covered by this report.</p>
+<ol>
+<li><strong>Update your editor.</strong> Install every pending update, then restart it. For VS Code itself, make sure you're on 1.145.3 or later.</li>
+<li><strong>Check what it's built on.</strong> Pluto suggests checking which VS Code release your editor is built on. Some editors show this in their About window (Help, then About, or the app menu on a Mac). If yours doesn't, check the vendor's release notes or ask their support whether CVE-2026-70094 is fixed.</li>
+<li><strong>Turn on Workspace Trust in Cursor or Grok Build.</strong> Open your user settings as JSON and set <code>"security.workspace.trust.enabled": true</code>, as Cursor's documentation describes. VS Code has this on already.</li>
+<li><strong>Look at what you already trust.</strong> In the editor, open the command palette and run "Workspaces: Manage Workspace Trust." VS Code's <a href="https://code.visualstudio.com/docs/editing/workspaces/workspace-trust">Workspace Trust guide</a> explains the list. Remove broad entries like your whole home folder or Downloads, since trusting a folder also trusts everything inside it.</li>
+<li><strong>Read before you open.</strong> Until your editor confirms the fix, look at unfamiliar repos on GitHub's website first, and only open them in your editor if you'd be comfortable running them.</li>
+</ol>
+<p>Once your editor is updated and trust is on, you can ask your coding agent to review the project you work in most:</p>
+<blockquote>
+<p>Without running anything, list every file in this project that tells my editor or debugger what to start automatically, including anything in the .vscode folder, launch and task settings, and terminal or debugger settings. For each one, explain in plain English what it would start and whether I or my tools likely added it. Do not change anything yet.</p>
+</blockquote>
+<p>If you can't explain why a setting is there, find out before you keep building.</p>
+<h2>The takeaway</h2>
+<p>Your AI editor inherits VS Code's bugs on day one, but not always its fixes. Update it, switch on Workspace Trust, and treat opening a stranger's folder like running their code.</p>
+<div class="box"><h2>Want someone to check it for you?</h2>
+<p>Start with the free <a href="https://shipreadycheck-dev.github.io/#free">10-Minute Pre-Launch Security Checklist</a>, or add the free <a href="https://github.com/shipreadycheck-dev/shipready-scan">Ship-Ready Scan GitHub Action</a> to flag exposed keys on every push.</p>
+<p>Or have us look for you. The <a href="https://shipreadycheck-dev.github.io/#pricing">Ship-Ready Check</a> reviews your repo for exposed keys, open databases, unverified payments and more, and sends a plain-English report.</p></div></main>
+<footer><a href="guides.html">Blog</a> · <a href="./">Ship-Ready Check</a> · <a href="terms.html">Terms</a></footer>
+</div></body></html>

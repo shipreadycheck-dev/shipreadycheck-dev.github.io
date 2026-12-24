@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shipreadycheck-dev.github.io/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://shipreadycheck-dev.github.io/guides.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://shipreadycheck-dev.github.io/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://shipreadycheck-dev.github.io/guides.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://shipreadycheck-dev.github.io/checklist.html</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://shipreadycheck-dev.github.io/sample-report.html</loc><lastmod>2026-10-15</lastmod></url>
+  <url><loc>https://shipreadycheck-dev.github.io/ai-code-editors-behind-vs-code-security-fix.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://shipreadycheck-dev.github.io/debug-mode-on-in-production-error-pages.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://shipreadycheck-dev.github.io/ai-hulud-worm-coding-agent-startup-files.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://shipreadycheck-dev.github.io/app-works-in-preview-breaks-after-deploy.html</loc><lastmod>2026-12-14</lastmod></url>
